@@ -36,6 +36,8 @@ class NginxConfigTests(unittest.TestCase):
         root_block = content.split("location / {")[1].split("}", 1)[0]
 
         self.assertIn("proxy_pass http://127.0.0.1:5173;", root_block)
+        self.assertIn("proxy_set_header Host $proxy_host;", root_block)
+        self.assertNotIn("proxy_set_header Host $host;", root_block)
         self.assertIn("proxy_set_header Upgrade $http_upgrade;", root_block)
         self.assertIn("proxy_set_header Connection $connection_upgrade;", root_block)
 
