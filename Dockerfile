@@ -37,7 +37,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN git clone --depth 1 --branch "${OPENCODE_GIT_REF}" "https://github.com/${OPENCODE_GIT_OWNER}/opencode.git" /tmp/opencode-src \
   && cd /tmp/opencode-src \
   && bun install --frozen-lockfile \
-  && bun run --cwd packages/opencode build --single \
+  && bun run --cwd packages/opencode build --single --skip-install \
   && install -m 0755 "$(find /tmp/opencode-src/packages/opencode/dist -path '*/bin/opencode' -type f | head -n 1)" /usr/local/bin/opencode \
   && opencode --version \
   && rm -rf /tmp/opencode-src

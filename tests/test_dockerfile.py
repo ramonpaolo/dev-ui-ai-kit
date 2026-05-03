@@ -14,7 +14,7 @@ class DockerfileTests(unittest.TestCase):
         self.assertIn('ARG OPENCODE_GIT_REF="feat/subpath-support"', content)
         self.assertIn('git clone --depth 1 --branch "${OPENCODE_GIT_REF}" "https://github.com/${OPENCODE_GIT_OWNER}/opencode.git" /tmp/opencode-src', content)
         self.assertIn('bun install --frozen-lockfile', content)
-        self.assertIn('bun run --cwd packages/opencode build --single', content)
+        self.assertIn('bun run --cwd packages/opencode build --single --skip-install', content)
         self.assertIn("find /tmp/opencode-src/packages/opencode/dist -path '*/bin/opencode' -type f", content)
         self.assertNotIn('npm install -g opencode-ai@latest', content)
 
