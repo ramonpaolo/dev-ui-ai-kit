@@ -1,0 +1,18 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ai-dev-gateway:local
+    ports:
+      - "${HOST_PORT:-8080}:80"
+    env_file:
+      - .env
+    environment:
+      GIT_TOKEN: ${GIT_TOKEN:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      NANOBOT_API_KEY: ${NANOBOT_API_KEY:-}
+      NANOBOT_PROVIDER: ${NANOBOT_PROVIDER:-openrouter}
+      NANOBOT_MODEL: ${NANOBOT_MODEL:-anthropic/claude-opus-4-6}
+    restart: unless-stopped
